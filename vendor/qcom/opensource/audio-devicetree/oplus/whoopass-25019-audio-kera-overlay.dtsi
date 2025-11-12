@@ -1,0 +1,249 @@
+&kera_snd {
+	qcom,audio-routing =
+		"AMIC1", "Analog Mic1",
+		"AMIC1", "MIC BIAS1",
+		"AMIC2", "Analog Mic2",
+		"AMIC2", "MIC BIAS2",
+		"AMIC3", "Analog Mic3",
+		"AMIC3", "MIC BIAS3",
+		"AMIC4", "Analog Mic4",
+		"AMIC4", "MIC BIAS1",
+		"VA AMIC1", "Analog Mic1",
+		"VA AMIC1", "VA MIC BIAS1",
+		"VA AMIC2", "Analog Mic2",
+		"VA AMIC2", "VA MIC BIAS2",
+		"VA AMIC3", "Analog Mic3",
+		"VA AMIC3", "VA MIC BIAS3",
+		"VA AMIC4", "Analog Mic4",
+		"VA AMIC4", "VA MIC BIAS1",
+		"TX DMIC0", "Digital Mic0",
+		"TX DMIC0", "MIC BIAS3",
+		"TX DMIC1", "Digital Mic1",
+		"TX DMIC1", "MIC BIAS3",
+		"TX DMIC2", "Digital Mic2",
+		"TX DMIC2", "MIC BIAS1",
+		"TX DMIC3", "Digital Mic3",
+		"TX DMIC3", "MIC BIAS1",
+		"IN1_HPHL", "HPHL_OUT",
+		"IN2_HPHR", "HPHR_OUT",
+		"IN3_AUX", "AUX_OUT",
+		"RX_TX DEC0_INP", "TX DEC0 MUX",
+		"RX_TX DEC1_INP", "TX DEC1 MUX",
+		"RX_TX DEC2_INP", "TX DEC2 MUX",
+		"RX_TX DEC3_INP", "TX DEC3 MUX",
+		"VA SWR_INPUT", "VA_SWR_CLK",
+		"VA_AIF1 CAP", "VA_SWR_CLK",
+		"VA_AIF2 CAP", "VA_SWR_CLK",
+		"VA_AIF3 CAP", "VA_SWR_CLK",
+		"VA DMIC0", "Digital Mic0",
+		"VA DMIC1", "Digital Mic1",
+		"VA DMIC2", "Digital Mic2",
+		"VA DMIC3", "Digital Mic3",
+		"VA DMIC0", "VA MIC BIAS3",
+		"VA DMIC1", "VA MIC BIAS3",
+		"VA DMIC2", "VA MIC BIAS1",
+		"VA DMIC3", "VA MIC BIAS1";
+	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
+		      <&wcd9378_codec>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
+			   "wcd9378_codec";
+	qcom,wsa-max-devs = <0>;
+
+	qcom,mi2s-audio-intf = <1>;
+	qcom,tdm-audio-intf = <0>;
+	qcom,pri-mi2s-gpios = <&cdc_pri_mi2s_gpios>;
+	swr-haptics-unsupported; // disable qcom haptics
+	qcom,wcn-bt = <1>;
+
+	qcom,msm-mbhc-usbc-audio-supported = <0>;
+	qcom,msm-mbhc-hs-mic-max-threshold-mv = <2600>;
+	qcom,msm-mbhc-hs-mic-min-threshold-mv = <112>; /* 75*2700/1800 */
+	qcom,msm-mbhc-hphl-swh = <0>;
+	qcom,msm-mbhc-gnd-swh = <0>;
+	oplus,mbhc-headset-micbias-alwayon = <1>;
+	oplus,mbhc-check-cross-conn = <1>;
+	oplus,mbhc-disable-l-det = <1>;
+
+};
+
+&cdc_pri_mi2s_gpios {
+		status = "ok";
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&i2s0_sck_active &i2s0_ws_active
+				&i2s0_sd0_active &i2s0_sd1_active>;
+		pinctrl-1 = <&i2s0_sck_sleep &i2s0_ws_sleep
+				&i2s0_sd0_sleep &i2s0_sd1_sleep>;
+		#gpio-cells = <0>;
+};
+
+&tlmm {
+	sia91xx_gpio_L: sia91xx_gpio_L {
+		mux {
+			pins = "gpio148";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio148";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+	sia91xx_gpio_R: sia91xx_gpio_R {
+		mux {
+			pins = "gpio149";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio149";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+
+	i2s0_sd1 {
+		i2s0_sd1_sleep: i2s0_sd1_sleep {
+			mux {
+				pins = "gpio63";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio63";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;         /* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		i2s0_sd1_active: i2s0_sd1_active {
+			mux {
+				pins = "gpio63";
+				function = "i2s0_data1";
+			};
+
+			config {
+				pins = "gpio63";
+				drive-strength = <4>;   /* 4 mA */
+				bias-pull-down;           /* PULL DOWN */
+				output-high;
+			};
+		};
+	};
+};
+
+&soc {
+	oplus,audio-drv {
+		compatible = "oplus,asoc-audio";
+		//for sipa speaker
+		oplus,speaker-vendor = "sipa91xx";
+		oplus,speaker-i2s-id = <0>;
+		oplus,speaker-codec-name = "sipa.4-006c", "sipa.4-006d";
+		oplus,speaker-codec-dai-name = "sia91xx-aif-4-6c", "sia91xx-aif-4-6d";
+	};
+	sia91xx_L: sia91xx@L {
+		compatible = "si,sia91xx";
+		si,si_pa_type = "sia9177";
+		si,si_pa_disable_pin = <0>;
+		si,si_pa_reset = <&tlmm 148 0>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia91xx_gpio_L>;
+		channel_num = <0>;
+		sipa_min_range = <5300>;
+		sipa_max_range = <7500>;
+		sipa_default_mohm = <6000>;
+		sipa_min_freq = <100>;
+		sipa_max_freq = <2000>;
+		is_use_freq = <1>;
+	};
+	sia91xx_R: sia91xx@R {
+		compatible = "si,sia91xx";
+		si,si_pa_type = "sia9177";
+		si,si_pa_disable_pin = <0>;
+		si,si_pa_reset = <&tlmm 149 0>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia91xx_gpio_R>;
+		channel_num = <1>;
+		sipa_min_range = <5300>;
+		sipa_max_range = <7500>;
+		sipa_default_mohm = <6000>;
+		sipa_min_freq = <100>;
+		sipa_max_freq = <2000>;
+		is_use_freq = <1>;
+	};
+};
+
+&qupv3_se4_i2c {
+	status = "ok";
+	qcom,clk-freq-out = <400000>;
+	sipa_i2c_L: sipa91xx_i2c@6c {
+		compatible = "si,sia91xx-i2c";
+		reg = <0x6c>;
+		si,sipa-dev = <&sia91xx_L>;
+		sound-name-prefix = "SpkrLeft";
+		status = "ok";
+	};
+	sipa_i2c_R: sipa91xx_i2c@6d {
+		compatible = "si,sia91xx-i2c";
+		reg = <0x6d>;
+		si,sipa-dev = <&sia91xx_R>;
+		sound-name-prefix = "SpkrRight";
+		status = "ok";
+	};
+};
+
+
+&i2s0_sck_active {
+	config {
+		drive-strength = <4>;   /* 4 mA */
+	};
+};
+
+&i2s0_ws_active {
+	config {
+		drive-strength = <4>;   /* 4 mA */
+	};
+};
+
+&i2s0_sd0_active {
+	config {
+		drive-strength = <4>;   /* 4 mA */
+	};
+};
+
+&i2s0_sd1_active {
+	config {
+		drive-strength = <4>;   /* 4 mA */
+		bias-pull-down;         /* PULL DOWN */
+	};
+};
+
+&tx_swr_clk_active {
+	config {
+		drive-strength = <2>;   /* 2 mA */
+	};
+};
+
+&tx_swr_data0_active {
+	config {
+		drive-strength = <2>;   /* 2 mA */
+	};
+};
+
+&tx_swr_data1_active {
+	config {
+		drive-strength = <2>;   /* 2 mA */
+	};
+};
+
+&wcd_reset_active {
+	config {
+		drive-strength = <6>;   /* 6 mA */
+	};
+};
+
+&wcd_reset_sleep {
+	config {
+		drive-strength = <2>;   /* 2 mA */
+	};
+};

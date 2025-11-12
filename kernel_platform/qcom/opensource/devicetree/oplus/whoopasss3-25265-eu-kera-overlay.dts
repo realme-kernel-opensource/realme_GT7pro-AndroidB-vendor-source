@@ -1,0 +1,91 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../qcom/kera-mtp-qca6750-ufs3-overlay.dts"
+#include "kera_overlay_common.dtsi"
+#include "whoopasss3_overlay_common.dtsi"
+#include "oplus_cam/aw37004_c3.dtsi"
+#include "sensor/whoopass-sensor-25019.dtsi"
+#include "oplus_chg/whoopass/oplus-chg-eu-25265.dtsi"
+#include "tp/whoopass-c3-oplus-tp-25019.dtsi"
+#include "oplus_uff/oplus-uff-25019.dtsi"
+#include "oplus_misc/oplus-misc-25265.dtsi"
+#include "oplus_nfc/whoopass_s3.dtsi"
+
+/ {
+    model = "Qualcomm Technologies, Inc. Kera MTP, Whoopass-S3, Eu";
+
+    oplus,project-id = <25265>;
+    oplus,hw-id = <OPLUS_EVB1 OPLUS_T0 OPLUS_EVT1 OPLUS_DVT1 OPLUS_PVT1>;
+    oplus,gauge-id = <2>;
+};
+
+&tlmm {
+  //#ifdef OPLUS_FEATURE_RF_CABLE_DETECT
+  rf_cable0_active: rf_cable0_active {
+    mux {
+      pins = "gpio184";
+      function = "gpio";
+    };
+    config {
+      pins = "gpio184";
+      drive-strength = <2>;
+      input-enable;
+      bias-pull-up;
+    };
+  };
+  //#endif /* OPLUS_FEATURE_RF_CABLE_DETECT */
+
+  //#ifdef OPLUS_FEATRUE_ESIM
+	esim_en_gpio: esim_en_gpio {
+		mux {
+			pins = "gpio47";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio47";
+			drive-strength = <2>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+
+	nfc_gpio0: nfc_gpio0{
+		mux {
+			pins = "gpio117";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio117";
+			drive-strength = <2>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+  //#endif /* OPLUS_FEATRUE_ESIM */
+};
+
+&soc {
+  //#ifdef OPLUS_FEATURE_RF_CABLE_DETECT
+  oplus_rf_cable {
+    compatible = "oplus,rf_cable";
+    interrupt-parent = <&tlmm>;
+    rf_cable_support_num = <1>;
+    rf,cable0-gpio = <&tlmm 184 0>;
+    rf,cable-support-timer = <0>;
+    pinctrl-names = "rf_cable_active";
+    pinctrl-0 = <&rf_cable0_active>;
+  };
+  //#endif /* OPLUS_FEATURE_RF_CABLE_DETECT */
+
+  //#ifdef OPLUS_FEATURE_ESIM
+  oplus-gpio {
+    compatible = "oplus,oplus-gpio";
+    pinctrl-names = "oplus_esim";
+    pinctrl-0 = <&esim_en_gpio &nfc_gpio0>;
+    oplus,oplus-esim-en = <&tlmm 47 0>;
+    oplus,oplus-nfc-gpio0 = <&tlmm 117 0>;
+    oplus,uim-reset-pin = "modem_solution";
+  };
+  //#endif /*OPLUS_FEATURE_ESIM*/
+};

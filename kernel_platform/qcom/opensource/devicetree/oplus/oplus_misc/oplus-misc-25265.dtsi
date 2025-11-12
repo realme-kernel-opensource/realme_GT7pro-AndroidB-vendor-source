@@ -1,0 +1,87 @@
+&soc {
+	feedback_fb: feedback_fb {
+		compatible = "oplus,haptic-feedback";
+	};
+};
+
+&pm7550ba_eusb2_repeater {
+	qcom,param-override-seq = <0x00 0x50 0x0f 0x51 0x01 0x52 0x07 0x53 0x00 0x54 0x03 0x55 0x00 0x56 0x07 0x57>;
+	qcom,host-param-override-seq = <0x00 0x50 0x07 0x51 0x01 0x52 0x07 0x53 0x00 0x54 0x02 0x55 0x00 0x56 0x05 0x57>;
+};
+
+&soc {
+	usb_nop_phy: usb_nop_phy {
+		compatible = "usb-nop-xceiv";
+	};
+};
+
+&usb0 {
+	dwc3@a600000 {
+		usb-phy = <&eusb2_phy0>, <&usb_nop_phy>;
+		maximum-speed = "high-speed";
+		dr_mode = "otg";
+		snps,usb2-lpm-disable;
+		snps,usb2-gadget-lpm-disable;
+	};
+};
+
+&usb_qmp_dp_phy {
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3phy_portselect_default>;
+	status = "disabled";
+};
+
+&battery_charger {
+	qcom,otg_boost_src = <0>; /* 0:plat_pmic 1:external */
+};
+
+&pm7550ba_bcl {
+	bcl,support_track;
+};
+
+&pmxr2230_bcl {
+	bcl,support_track;
+};
+
+&pm7550ba_vib {
+	status = "disabled";
+};
+
+&tlmm {
+	aw_haptics: aw_haptics {
+		aw_irq_gpio_default: aw_irq_gpio_default {
+			mux {
+				pins = "gpio128";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio128";
+				drive-strength = <2>;
+				input-enable;
+				bias-pull-up;
+			};
+		};
+	};
+};
+
+&qupv3_se15_i2c {
+	qcom,clk-freq-out = <1000000>;
+	status = "ok";
+// SIH6887 Haptic
+	sih_haptic_688x@6B {
+		compatible = "oplus,sih_haptic";
+		reg = <0x6B>;
+		reset-gpio = <&tlmm 147 0x0>;
+		irq-gpio = <&tlmm 128 0x0>;
+		qcom,device_id = <809>;
+		lra_name = "0809";
+		pinctrl-names = "default";
+		pinctrl-0 = <&aw_irq_gpio_default>;
+		oplus,sih6887_boost_voltage = <88>; /* 8.8v */
+		haptic_vmax = /bits/ 8 < 60 60 60 60 60 62 64 67 69 71 74 76 78 81 83 85 88 >;
+		haptic_gain = /bits/ 8 < 0x49 0x51 0x5A 0x62 0x6B 0x73 0x7C 0x80 0x80 0x80 0x80 0x80 0x80 0x80 0x80 0x80 0x80 >;
+		oplus,livetap_support;
+		status = "okay";
+	};
+};

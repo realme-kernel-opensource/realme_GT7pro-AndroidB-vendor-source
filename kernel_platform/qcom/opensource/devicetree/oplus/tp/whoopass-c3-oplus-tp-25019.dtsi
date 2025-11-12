@@ -1,0 +1,354 @@
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+&soc {
+	/delete-node/ gpio_key;
+	gpio_key {
+		compatible = "gpio-keys";
+		label = "gpio-keys";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+
+		vol_up {
+			label = "volume_down";
+			gpios = <&pmxr2230_gpios 6 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
+			linux,code = <KEY_VOLUMEDOWN>;
+			gpio-key,wakeup;
+			debounce-interval = <32>;
+			linux,can-disable;
+		};
+	};
+};
+
+&qupv3_se8_i2c {
+	status = "disabled";
+};
+
+&qupv3_se8_spi{
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-1;
+	pinctrl-0 = <&qupv3_se8_spi_mosi_active>, <&qupv3_se8_spi_miso_active>,
+				<&qupv3_se8_spi_clk_active>, <&qupv3_se8_spi_cs_active>;
+	pinctrl-1 = <&qupv3_se8_spi_sleep>, <&qupv3_se8_spi_cs_sleep>;
+};
+
+&qupv3_se8_spi {
+	status = "ok";
+
+	goodix-berlin@0 {
+		status = "disabled";
+	};
+
+	synaptics_tcm_hbp@0{
+		status = "disabled";
+		compatible = "synaptics,tcm-spi-hbp";
+		reg = <0x0>;
+		chip-name = "S3910";
+		spi-max-frequency = <19000000>;
+		qcom,rt;
+
+		/* Interrupt && Irq-gpio */
+		interrupt-parent = <&tlmm>;
+		interrupts = <176 0x2008>;
+
+		/* Power Config */
+		avdd-supply = <&L22B>;
+		vdd-supply = <&L1D>;
+		synaptics,vdd-name = "vdd";
+		synaptics,avdd-name = "avdd";
+		synaptics,vdd_2v8_volt = <3000000>;
+
+		/* Other HW Resource */
+		synaptics,irq-gpio = <&tlmm 176 0x2008>;
+		synaptics,reset-gpio = <&tlmm 189 0x1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ts_int_active &ts_reset_active>;
+
+		touchpanel,panel-coords = <20480 44800>;
+		touchpanel,tx-rx-num = <17 38>;
+		//touchpanel,tp_ic_type = <2>;
+		panel_type = <3 7>;
+		// type of tp_dev ,TP-SAMSUNG = 8;
+		firmware_name = "AA545";
+		platform_support_project = <24067 24295>;
+		platform_support_project_dir = <24067 24067>;
+		platform_support_project_commandline = "mdss_dsi_panel_AC274_P_3_A0019_dsc_cmd_evb",
+							"mdss_dsi_panel_AC274_P_3_A0026_dsc_vid";
+
+		synaptics,power-on-state = <1>;
+		synaptics,power-delay-ms = <200>;
+		synaptics,irq-on-state = <0>;
+		synaptics,reset-on-state = <0>;
+		synaptics,reset-active-ms = <10>;
+		synaptics,reset-delay-ms = <80>;
+		synaptics,spi-mode = <0>;
+		synaptics,spi-byte-delay-us = <0>;
+		synaptics,spi-block-delay-us = <0>;
+
+		/* SW Support Feature Control */
+		tp_data_record_support;
+		stats_upload_support;
+
+		S3910_PANEL7 {
+			touchpanel,tx-rx-num = <18 39>;
+		};
+	};
+
+	hbp_spi_bus0:hbp_spi@0 {
+		compatible = "oplus,hbp_spi_bus";
+		reg = <0x0>;
+		status = "okay";
+
+		spi-max-frequency = <19000000>;
+		bus,spi-mode = <0>;
+		bus,rx-dummy = <0>;
+		bus,tx-dummy = <0>;
+	};
+};
+
+&tlmm {
+	pmx_ts_int_active {
+		ts_int_active: ts_int_active {
+			mux {
+				pins = "gpio13";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio13";
+				drive-strength = <8>;
+				bias-disable;
+				input-enable;
+			};
+		};
+	};
+
+	pmx_ts_reset_active {
+		ts_reset_active: ts_reset_active {
+			mux {
+				pins = "gpio16";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio16";
+				drive-strength = <8>;
+				output-high;
+				bias-disable;
+			};
+		};
+	};
+
+	pmx_ts_reset_idle {
+		ts_reset_idle: ts_reset_idle {
+			mux {
+				pins = "gpio16";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio16";
+				drive-strength = <8>;
+				output-low;
+				bias-disable;
+			};
+		};
+	};
+
+	qupv3_se8_spi_pins: qupv3_se8_spi_pins {
+		qupv3_se8_spi_miso_active: qupv3_se8_spi_miso_active {
+			mux {
+				pins = "gpio0";
+				function = "qup2_se0_l0";
+			};
+
+			config {
+				pins = "gpio0";
+				drive-strength = <6>;
+				bias-pull-down;
+			};
+		};
+
+		qupv3_se8_spi_mosi_active: qupv3_se8_spi_mosi_active {
+			mux {
+				pins = "gpio1";
+				function = "qup2_se0_l1";
+
+			};
+
+			config {
+				pins = "gpio1";
+				drive-strength = <4>;
+				bias-disable;
+			};
+		};
+
+		qupv3_se8_spi_clk_active: qupv3_se8_spi_clk_active {
+			mux {
+				pins = "gpio2";
+				function = "qup2_se0_l2";
+			};
+
+			config {
+				pins = "gpio2";
+				drive-strength = <4>;
+				bias-disable;
+			};
+		};
+
+		qupv3_se8_spi_cs_active: qupv3_se8_spi_cs_active {
+			mux {
+				pins = "gpio3";
+				function = "qup2_se0_l3";
+			};
+
+			config {
+				pins = "gpio3";
+				drive-strength = <4>;
+				bias-disable;
+			};
+		};
+
+		qupv3_se8_spi_sleep: qupv3_se8_spi_sleep {
+			mux {
+				pins = "gpio0", "gpio1",
+						"gpio2";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio0", "gpio1",
+						"gpio2";
+				drive-strength = <4>;
+				bias-disable;
+			};
+		};
+
+		qupv3_se8_spi_cs_sleep: qupv3_se8_spi_cs_sleep {
+			mux {
+				pins = "gpio3";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio3";
+				drive-strength = <4>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+
+};
+
+&L8B {
+	regulator-always-on;
+};
+
+&soc {
+	devinfo_dodge {
+		compatible = "oplus-devinfo";
+		pinctrl-names = "default", "sleep", "active", "idle";
+		pinctrl-0 = <&hw_pins_default>;
+		pinctrl-1 = <&aboard_pin_gpio131_sleep>;
+		pinctrl-2 = <&aboard_pin_gpio131_active>;
+		pinctrl-3 = <&aboard_pin_gpio131_idle>;
+
+		main-sub {
+			compatible = "hw-match, main-sub";
+			use_tristate_gpio;
+			aboard-gpio0 = <&tlmm 131 0>;
+			aboard-patterns = <0 0 0 1 0>;	/*0[high-resistance] 1[pull-down] 2[pull-up]*/
+			/*region id*/
+			region-patterns = <1 6 5 3 2>;	/*3[EU] 5[Asia] 4[US]*/
+			/*main board*/
+			match-projects = <25019 25263 25265 25265 25265>;
+		};
+	};
+
+	focaltech:focaltech@0 {
+		compatible = "focaltech,ft3683g";
+		status = "okay";
+
+		device,id = <0>;
+		device,chip_name = "ft3683g";
+		device,resolution = <20096 44160>;
+
+		/*interrupt config*/
+		interrupt-parent = <&tlmm>;
+		interrupts = <13 0x2002>;
+		irq-gpio = <&tlmm 13 0x2002>;
+
+		pinctrl-names = "default",
+				"ts_reset_active",
+				"ts_reset_idle",
+				"ts_resume",
+				"ts_suspend";
+		pinctrl-0 = <&ts_int_active &ts_reset_active>;
+		pinctrl-1 = <&ts_reset_active>;
+		pinctrl-2 = <&ts_reset_idle>;
+		pinctrl-3 = <&qupv3_se8_spi_miso_active &qupv3_se8_spi_mosi_active &qupv3_se8_spi_clk_active &qupv3_se8_spi_cs_active>;
+		pinctrl-4 = <&qupv3_se8_spi_sleep &qupv3_se8_spi_cs_sleep>;
+
+		/*cs active state, not used now*/
+		spi,cs_active = <0>;
+
+		/*power config*/
+		power,avdd-supply = <&L22B>;
+		power,avdd_volt = <3300000 3300000>;
+		power,vddi-supply = <&L8B>;
+		power,vddi_volt = <1800000 1800000>;
+		/*bus config*/
+		device,attached_bus = <&hbp_spi_bus0>;
+	};
+
+	hbp:hbp@0 {
+		compatible = "oplus,hbp_core";
+		hbp,project = "whoopass-c3";
+		hbp,devices = <&focaltech>;
+	};
+};
+
+&tlmm {
+	hw_pins_default:hw_pins_default {
+	};
+	aboard_pin_gpio131_sleep:aboard_pin_gpio131_sleep {
+		mux {
+			pins = "gpio131";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio131";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	aboard_pin_gpio131_active:aboard_pin_gpio131_active {
+		mux {
+			pins = "gpio131";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio131";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	aboard_pin_gpio131_idle:aboard_pin_gpio131_idle {
+		mux {
+			pins = "gpio131";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio131";
+			bias-disable;
+			input-enable;
+		};
+	};
+};

@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../kera-audio-mtp.dts"
+#include "kera-audio-overlay-common.dtsi"
+#include "whoopass-25019-audio-kera-overlay.dtsi"
+
+/ {
+    model = "Qualcomm Technologies, Inc. Kera MTP,whoopass";
+
+    oplus,project-id = <25019 25263 25265>;
+};

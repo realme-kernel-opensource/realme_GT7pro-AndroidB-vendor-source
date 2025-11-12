@@ -1,0 +1,203 @@
+/* Copyright (c) 2020, Pixelworks
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+*/
+
+#include "pxlw-iris7p-cfg-AE096-P-3-A0033-dsc-cmd.dtsi"
+
+&dsi_panel_AE096_P_3_A0033_dsc_cmd {
+	pxlw,iris-lightup-config = <&mdss_iris7p_cfg_amg_AE096_P_3_A0033_dsc_cmd>;
+	qcom,iris-supply-entries = <&dsi_iris_pwr_supply>;
+};
+
+&dsi_panel_AE096_P_3_A0033_dsc_cmd_dvt02 {
+	pxlw,iris-lightup-config = <&mdss_iris7p_cfg_amg_AE096_P_3_A0033_dsc_cmd>;
+	qcom,iris-supply-entries = <&dsi_iris_pwr_supply>;
+};
+
+&dsi_panel_AE096_P_3_A0033_dsc_cmd_dvt03 {
+	pxlw,iris-lightup-config = <&mdss_iris7p_cfg_amg_AE096_P_3_A0033_dsc_cmd>;
+	qcom,iris-supply-entries = <&dsi_iris_pwr_supply>;
+};
+
+
+&dsi_vtdr6130_amoled_video {
+	pxlw,iris-lightup-config = <&mdss_iris7p_cfg_amg_AE096_P_3_A0033_dsc_cmd>; /* For PCBA-TEST without panel */
+	qcom,iris-supply-entries = <&dsi_iris_pwr_supply>;
+};
+
+
+&tlmm {
+	pxlw_iris_gpio: pxlw_iris_gpio {
+		iris_reset_active: iris_reset_active {
+			mux {
+				pins = "gpio11";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio11";
+				drive-strength = <4>;  /* 4 mA */
+				bias-disable;
+			};
+		};
+
+		iris_reset_suspend: iris_reset_suspend {
+			mux {
+				pins = "gpio11";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio11";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+
+		iris_abyp_ready_active: iris_abyp_ready_active {
+			mux {
+				pins = "gpio108";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio108";
+				drive-strength = <8>;
+				bias-disable;
+			};
+		};
+
+		iris_abyp_ready_suspend: iris_abyp_ready_suspend {
+			mux {
+				pins = "gpio108";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio108";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+
+		iris_wakeup_active: iris_wakeup_active {
+			mux {
+				pins = "gpio172";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio172";
+				drive-strength = <8>;
+				bias-disable;
+			};
+		};
+
+		iris_wakeup_suspend: iris_wakeup_suspend {
+			mux {
+				pins = "gpio172";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio172";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+};
+
+
+&qupv3_hub_i2c2 {
+	status = "ok";
+	qcom,clk-freq-out = <400000>;
+	pixelworks@26 {  //i2c: 22, i3c: 26
+		status = "ok";
+		compatible = "pixelworks,iris";
+		reg = <0x26>;
+	};
+
+	pixelworks@22 {  //i2c: 22, i3c: 26
+		status = "ok";
+		compatible = "pixelworks,iris-i2c";
+		reg = <0x22>;
+	};
+};
+
+&S3J {
+        regulator-min-microvolt = <900000>;
+        regulator-max-microvolt = <900000>;
+        qcom,init-voltage = <900000>;
+
+};
+
+&soc {
+	dsi_iris_pwr_supply: dsi_iris_pwr_supply {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		qcom,panel-supply-entry@0 {
+			reg = <0>;
+			qcom,supply-name = "px_v18r";
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <1800000>;
+			qcom,supply-enable-load = <62000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-post-on-sleep = <0>;
+		};
+		qcom,panel-supply-entry@1 {
+			reg = <0>;
+			qcom,supply-name = "px_v09r";
+			qcom,supply-min-voltage = <900000>;
+			qcom,supply-max-voltage = <900000>;
+			qcom,supply-enable-load = <62000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-post-on-sleep = <0>;
+		};
+	};
+};
+
+&sde_dsi {
+	px_v18r-supply = <&L12B>;
+    px_v09r-supply = <&S3J>;
+};
+
+&soc {
+	pxlw,iris {
+		compatible = "pxlw,iris";
+		index = <0>;
+
+		pinctrl-names = "iris_active", "iris_suspend";
+		pinctrl-0 = <&iris_reset_active &iris_wakeup_active &iris_abyp_ready_active>;
+		pinctrl-1 = <&iris_reset_suspend &iris_wakeup_suspend &iris_abyp_ready_suspend>;
+
+		iris-reset-gpio = <&tlmm 11 0>;
+		iris-abyp-ready-gpio = <&tlmm 108 0>;
+		iris-wakeup-gpio = <&tlmm 172 0>;
+		//iris-vdd-gpio = <&pm8550vs_j_gpios 3 0>;
+
+		pxlw,iris-capability = <0x1 0x1 0x7 0x377 0x3>;
+
+                clocks = <&rpmhcc RPMH_DIV_CLK1>;
+                clock-names = "divclk";
+	};
+
+	// add iris chip type node according to hardware
+	// options:
+	//	pxlw,iris5
+	//	pxlw,iris7
+	//	pxlw,iris7p
+	//	pxlw,iris8
+	pxlw,iris7p {
+		compatible = "pxlw,iris7p";
+	};
+};

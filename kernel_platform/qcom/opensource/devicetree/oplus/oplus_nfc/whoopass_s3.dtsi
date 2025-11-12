@@ -1,0 +1,110 @@
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+
+&tlmm {
+	nfc {
+		nfc_int_active: nfc_int_active {
+			/* active state */
+			mux {
+				/* NFC Read Interrupt */
+				pins = "gpio7";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio7";
+				drive-strength = <2>; /* 2 MA */
+				bias-pull-down;
+			};
+		};
+
+		nfc_int_suspend: nfc_int_suspend {
+			/* sleep state */
+			mux {
+				/* NFC Read Interrupt */
+				pins = "gpio7";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio7";
+				drive-strength = <2>; /* 2 MA */
+				bias-pull-down;
+			};
+		};
+
+		nfc_enable_active: nfc_enable_active {
+			mux {
+				/* Enable, and Clock request gpios */
+				pins = "gpio57", "gpio6";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio57", "gpio6";
+				drive-strength = <2>; /* 2 MA */
+				bias-disable;
+			};
+		};
+
+		nfc_enable_suspend: nfc_enable_suspend {
+			mux {
+				pins = "gpio57", "gpio6";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio57", "gpio6";
+				drive-strength = <2>; /* 2 MA */
+				bias-disable;
+			};
+		};
+	}; //nfc
+}; //tlmm
+
+&soc {
+    //add for nfc_chipset
+    //GPIO 180 -- pull-down, india,0, none nfc
+    //GPIO 180 -- pull-up, Europe ,1, SN220E
+    nfc_chipset {
+        compatible = "oplus-nfc-chipset";
+        mixed-chipset = <1>;
+        id-gpio = <&tlmm 180 0x00>;
+        id_count = <2>;
+        id-0-key = <0>;
+        id-0-value-chipset = "none";
+        id-0-value-manifest-path = "/odm/etc/vintf/manifest_empty.xml";
+        id-0-value-feature-path = "/odm/etc/feature_empty.xml";
+        id-1-key = <1>;
+        id-1-value-chipset = "SN220E";
+        id-1-value-manifest-path = "/odm/etc/vintf/manifest_dsnfc_SN220E.xml";
+        id-1-value-feature-path = "/odm/etc/com.oplus.nfc_feature_SN220E.xml";
+    };
+};
+&qupv3_se9_i2c {
+	status = "ok";
+	qcom,clk-freq-out = <1000000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	nq@28 {
+		compatible = "qcom,sn-nci";
+		reg = <0x28>;
+		mixed-chipset = <1>;
+		id-gpio = <&tlmm 180 0x00>;
+		id_count = <2>;
+		id-0-key = <0>;
+		id-0-value-chipset = "none";
+		id-1-key = <1>;
+		id-1-value-chipset = "SN220E";
+		qcom,sn-irq = <&tlmm 7 0x00>;
+		qcom,sn-ven = <&tlmm 57 0x00>;
+		qcom,sn-clkreq = <&tlmm 6 0x00>;
+		qcom,sn-szone = "enable";
+		interrupt-parent = <&tlmm>;
+		interrupts = <7 0>;
+		interrupt-names = "nfc_irq";
+		pinctrl-names = "nfc_active", "nfc_suspend";
+		pinctrl-0 = <&nfc_int_active &nfc_enable_active>;
+		pinctrl-1 = <&nfc_int_suspend &nfc_enable_suspend>;
+	};
+};

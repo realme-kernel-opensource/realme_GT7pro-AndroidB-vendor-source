@@ -1,0 +1,11 @@
+#include <dt-bindings/oplus/hw-id.h>
+#include "../kera-audio-mtp.dts"
+#include "kera-audio-overlay-common.dtsi"
+#include "zenith-25611-audio-kera-overlay.dtsi"
+
+/ {
+    model = "Qualcomm Technologies, Inc. Kera MTP,zenith";
+
+    oplus,project-id = <25611 25688 25689 25691>;
+};
+

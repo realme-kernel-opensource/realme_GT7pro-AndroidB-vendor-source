@@ -1,0 +1,19 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../qcom/kera-mtp-qca6750-ufs3-overlay.dts"
+#include "kera_overlay_common.dtsi"
+#include "zenith_overlay_common.dtsi"
+#include "oplus_uff/oplus-uff-25611.dtsi"
+#include "oplus_misc/oplus-misc-25688.dtsi"
+#include "oplus_chg/zenith/oplus-chg-25688.dtsi"
+#include "tp/zenith-oplus-tp-25611.dtsi"
+#include "sensor/zenith-sensor-25611-25692.dtsi"
+//#include "oplus_misc/oplus-misc-breathlight-24625.dtsi"
+
+/ {
+    model = "Qualcomm Technologies, Inc. Kera MTP,neutron";
+
+    oplus,project-id = <25688>;
+    oplus,hw-id = <OPLUS_EVB1 OPLUS_EVB2 OPLUS_EVB3 OPLUS_T0 OPLUS_EVT1 OPLUS_EVT2 OPLUS_DVT1 OPLUS_DVT2 OPLUS_PVT1>;
+};

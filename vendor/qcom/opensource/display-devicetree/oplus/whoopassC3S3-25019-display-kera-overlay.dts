@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../display/kera-sde-display-mtp-overlay.dts"
+#include "kera-display-overlay-common.dtsi"
+#include "whoopassC3S3-25019-display-kera-overlay.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Kera MTP, Whoopass-C3";
+
+	oplus,project-id = <25019 25263 25265>;
+};

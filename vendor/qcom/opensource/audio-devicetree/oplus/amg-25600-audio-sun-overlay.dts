@@ -1,0 +1,13 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../sun-audio-mtp-nfc.dts"
+#include "sun-audio-overlay-common.dtsi"
+#include "amg-25600-audio-sun-overlay.dtsi"
+
+/ {
+    model = "Qualcomm Technologies, Inc. Sun MTP,dodge";
+
+    oplus,project-id = <25600>;
+    qcom,board-id = <0x50008 0>;
+};

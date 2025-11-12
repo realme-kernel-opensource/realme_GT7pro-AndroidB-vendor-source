@@ -1,0 +1,15 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../display/kera-sde-display-mtp-overlay.dts"
+#include "kera-display-overlay-common.dtsi"
+#include "neutron-25675-display-kera-overlay.dtsi"
+/* #if defined(CONFIG_PXLW_IRIS) */
+#include "pxlw-neutron/pxlw-iris7p-common.dtsi"
+/* #endif */
+
+/ {
+	model = "Qualcomm Technologies Inc. Sun MTP,neutron";
+
+	oplus,project-id = <25675>;
+};

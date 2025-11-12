@@ -1,0 +1,18 @@
+//ifdef OPLUS_FEATURE_CHG_BASIC
+/*domestic, qcom-platform-gauge, svooc-80w, ufcs, no-pps */
+#include "oplus-chg-zenith-common.dtsi"
+#include "oplus-chg-qbg.dtsi"
+
+&oplus_cpa {
+	oplus,protocol_list = <CHG_PROTOCOL_UFCS  80
+				CHG_PROTOCOL_VOOC 80
+				CHG_PROTOCOL_PPS  55
+				CHG_PROTOCOL_PD   15
+				CHG_PROTOCOL_QC   15>;
+	oplus,default_protocol_list = <CHG_PROTOCOL_UFCS
+					CHG_PROTOCOL_VOOC
+                                        CHG_PROTOCOL_PPS
+					CHG_PROTOCOL_PD>;
+};
+
+//#endif

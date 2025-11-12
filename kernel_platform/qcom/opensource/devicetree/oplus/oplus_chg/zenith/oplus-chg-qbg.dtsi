@@ -1,0 +1,210 @@
+&oplus_mms_gauge {
+	oplus_virtual_gauge: oplus,virtual_gauge {
+		compatible = "oplus,virtual_gauge";
+		oplus,gauge_ic = <&oplus_adsp_gauge &maxim_encryption_gauge>;
+		oplus,gauge_ic_index = <0 1>;
+		oplus,gauge_ic_func_group = <&adsp_gauge_groups &maxim_encryption_gauge_groups>;
+		oplus,batt_capacity_mah = <7000>;
+		oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_GAUGE>;
+		oplus,ic_index = <0>;
+	};
+};
+
+&oplus_chg_core {
+	oplus-gauge {
+		/* for platfrom_gauge */
+		adsp_gauge_groups: oplus,oplus_adsp_gauge_groups {
+			functions = <
+				OPLUS_IC_FUNC_INIT
+				OPLUS_IC_FUNC_EXIT
+				OPLUS_IC_FUNC_REG_DUMP
+				OPLUS_IC_FUNC_SMT_TEST
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_VOL
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_MAX
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_MIN
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_CURR
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_TEMP
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_SOC
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_FCC
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_CC
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_RM
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_SOH
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_HMAC
+				OPLUS_IC_FUNC_GAUGE_SET_BATT_FULL
+				OPLUS_IC_FUNC_GAUGE_UPDATE_DOD0
+				OPLUS_IC_FUNC_GAUGE_UPDATE_SOC_SMOOTH
+				OPLUS_IC_FUNC_GAUGE_GET_CB_STATUS
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_NUM
+				OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE
+				OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE_FOR_VOOC
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_FCC
+				OPLUS_IC_FUNC_GAUGE_UPDATE
+				OPLUS_IC_FUNC_GAUGE_IS_SUSPEND
+				OPLUS_IC_FUNC_GAUGE_GET_SUBBOARD_TEMP
+				OPLUS_IC_FUNC_GAUGE_GET_BCC_PARMS
+				OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE_FOR_BCC
+				OPLUS_IC_FUNC_GAUGE_GET_DOD0
+				OPLUS_IC_FUNC_GAUGE_GET_DOD0_PASSED_Q
+				OPLUS_IC_FUNC_GAUGE_GET_QMAX
+				OPLUS_IC_FUNC_GAUGE_GET_QMAX_PASSED_Q
+				OPLUS_IC_FUNC_GAUGE_GET_DEC_FG_TYPE
+				OPLUS_IC_FUNC_GAUGE_GET_DEC_CV_SOH
+				OPLUS_IC_FUNC_GAUGE_SET_VCT
+				OPLUS_IC_FUNC_GAUGE_GET_VCT
+			>;
+			virqs = <
+				OPLUS_IC_VIRQ_ERR
+				OPLUS_IC_VIRQ_OFFLINE
+				OPLUS_IC_VIRQ_RESUME
+			>;
+		};
+
+		maxim_encryption_gauge_groups: oplus,maxim_encryption_gauge_groups {
+			functions = <
+				OPLUS_IC_FUNC_INIT
+				OPLUS_IC_FUNC_EXIT
+				OPLUS_IC_FUNC_GAUGE_GET_BATT_AUTH
+			>;
+			virqs = <
+				OPLUS_IC_VIRQ_ERR
+			>;
+		};
+
+		/* for external_gauge */
+		adsp_gauge_groups_silicon: oplus,adsp_gauge_groups_silicon {
+			functions = <
+				OPLUS_IC_FUNC_INIT
+				OPLUS_IC_FUNC_EXIT
+				OPLUS_IC_FUNC_REG_DUMP
+				OPLUS_IC_FUNC_SMT_TEST
+				OPLUS_IC_FUNC_GAUGE_GET_SUBBOARD_TEMP
+			>;
+			virqs = <
+				OPLUS_IC_VIRQ_ERR
+			>;
+		};
+
+		bq27541_groups: oplus,bq27541_groups {
+                        functions = <
+                                OPLUS_IC_FUNC_INIT
+                                OPLUS_IC_FUNC_EXIT
+                                OPLUS_IC_FUNC_REG_DUMP
+                                OPLUS_IC_FUNC_SMT_TEST
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_VOL
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_MAX
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_MIN
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_CURR
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_TEMP
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_SOC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_FCC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_CC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_RM
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_SOH
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_AUTH
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_HMAC
+                                OPLUS_IC_FUNC_GAUGE_SET_BATT_FULL
+                                OPLUS_IC_FUNC_GAUGE_UPDATE_DOD0
+                                OPLUS_IC_FUNC_GAUGE_UPDATE_SOC_SMOOTH
+                                OPLUS_IC_FUNC_GAUGE_GET_CB_STATUS
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_NUM
+                                OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE
+                                OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE_FOR_VOOC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_FCC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_FC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_QM
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_PD
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_RCU
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_RCF
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_FCU
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_FCF
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_SOU
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_DO0
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_DOE
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_TRM
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_PC
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_QS
+                                OPLUS_IC_FUNC_GAUGE_IS_SUSPEND
+                                OPLUS_IC_FUNC_GAUGE_GET_BCC_PARMS
+                                OPLUS_IC_FUNC_GAUGE_FASTCHG_UPDATE_BCC_PARMS
+                                OPLUS_IC_FUNC_GAUGE_GET_PREV_BCC_PARMS
+                                OPLUS_IC_FUNC_GAUGE_SET_BCC_PARMS
+                                OPLUS_IC_FUNC_GAUGE_SET_PROTECT_CHECK
+                                OPLUS_IC_FUNC_GAUGE_GET_AFI_UPDATE_DONE
+                                OPLUS_IC_FUNC_GAUGE_CHECK_RESET
+                                OPLUS_IC_FUNC_GAUGE_SET_RESET
+                                OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE_FOR_BCC
+                                OPLUS_IC_FUNC_GAUGE_GET_DOD0
+                                OPLUS_IC_FUNC_GAUGE_GET_DOD0_PASSED_Q
+                                OPLUS_IC_FUNC_GAUGE_GET_QMAX
+                                OPLUS_IC_FUNC_GAUGE_GET_QMAX_PASSED_Q
+                                OPLUS_IC_FUNC_GAUGE_GET_REG_INFO
+                                OPLUS_IC_FUNC_GAUGE_GET_CALIB_TIME
+                                OPLUS_IC_FUNC_GAUGE_GET_DEEP_DISCHG_COUNT
+                                OPLUS_IC_FUNC_GAUGE_SET_DEEP_DISCHG_COUNT
+                                OPLUS_IC_FUNC_GAUGE_GET_DEEP_TERM_VOLT
+                                OPLUS_IC_FUNC_GAUGE_SET_DEEP_TERM_VOLT
+                                OPLUS_IC_FUNC_GAUGE_SET_SILI_SPARE_POWER
+                                OPLUS_IC_FUNC_GAUGE_GET_SILI_SIMULATE_TERM_VOLT
+                                OPLUS_IC_FUNC_GAUGE_GET_SILI_IC_ALG_TERM_VOLT
+                                OPLUS_IC_FUNC_GAUGE_SET_SILI_IC_ALG_CFG
+                                OPLUS_IC_FUNC_GAUGE_GET_SILI_IC_ALG_DSG_ENABLE
+                                OPLUS_IC_FUNC_GAUGE_SET_SILI_IC_ALG_TERM_VOLT
+                                OPLUS_IC_FUNC_GAUGE_GET_SILI_ALG_APPLICATION_INFO
+                                OPLUS_IC_FUNC_GAUGE_GET_SILI_LIFETIME_STATUS
+                                OPLUS_IC_FUNC_GAUGE_GET_SILI_LIFETIME_INFO
+                                OPLUS_IC_FUNC_GAUGE_SET_LAST_CC
+                                OPLUS_IC_FUNC_GAUGE_GET_LAST_CC
+                                OPLUS_IC_FUNC_GAUGE_GET_CHEM_ID
+                                OPLUS_IC_FUNC_GAUGE_GET_DEC_FG_TYPE
+                                OPLUS_IC_FUNC_GAUGE_GET_DEC_CV_SOH
+                                OPLUS_IC_FUNC_GAUGE_SET_VCT
+                                OPLUS_IC_FUNC_GAUGE_GET_VCT
+                                OPLUS_IC_FUNC_GAUGE_GET_BATT_SN
+                                OPLUS_IC_FUNC_GAUGE_GET_MANU_DATE
+                                OPLUS_IC_FUNC_GAUGE_GET_FIRST_USAGE_DATE
+                                OPLUS_IC_FUNC_GAUGE_SET_FIRST_USAGE_DATE
+                                OPLUS_IC_FUNC_GAUGE_GET_UI_CC
+                                OPLUS_IC_FUNC_GAUGE_SET_UI_CC
+                                OPLUS_IC_FUNC_GAUGE_GET_UI_SOH
+                                OPLUS_IC_FUNC_GAUGE_SET_UI_SOH
+                                OPLUS_IC_FUNC_GAUGE_GET_USED_FLAG
+                                OPLUS_IC_FUNC_GAUGE_SET_USED_FLAG
+                                OPLUS_IC_FUNC_GAUGE_SET_SEAL_FLAG
+                        >;
+                        virqs = <
+                                OPLUS_IC_VIRQ_ERR
+                                OPLUS_IC_VIRQ_OFFLINE
+                                OPLUS_IC_VIRQ_RESUME
+                        >;
+                };
+	};
+};
+
+&soc {
+	maxim_encryption_gauge: maxim_gauge {
+		status = "ok";
+		compatible = "oplus-maxim";
+		pinctrl-names = "maxim_active";
+		pinctrl-0 = <&maxim_active>;
+		data-gpio = <&tlmm 34 0x00>;
+		gpio-addr-set-out = <0xf122000>;
+		gpio-addr-set-in = <0xf122000>;
+		gpio-addr-level_high = <0xf122004>;
+		gpio-addr-level_low = <0xf122004>;
+		gpio-addr-data-in = <0xf122004>;
+		gpio-addr-offset = <0x0>;
+
+		gpio-set-out-val = <0x1bc3>;
+		gpio-set-in-val = <0x19c3>;
+		gpio_level_high_val = <0x3>;
+		gpio_level_low_val = <0x0>;
+
+		oplus,batt_info = /bits/ 8 <0x36 0x31 0x31 0x33 0x30 0x33 0x30 0x30 0x30 0x32 0x34 0x35
+					    0x36 0x31 0x31 0x33 0x30 0x33 0x30 0x30 0x30 0x32 0x34 0x36
+					    0x36 0x31 0x31 0x33 0x30 0x33 0x30 0x30 0x30 0x33 0x32 0x32
+					    0x36 0x31 0x31 0x33 0x30 0x33 0x30 0x30 0x30 0x33 0x32 0x33>;
+
+		oplus,ic_type = <OPLUS_CHG_IC_GAUGE>;
+		oplus,ic_index = <1>;
+	};
+};

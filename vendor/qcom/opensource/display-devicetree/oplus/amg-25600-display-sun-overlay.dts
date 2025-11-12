@@ -1,0 +1,15 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/oplus/hw-id.h>
+#include "../display/sun-sde-display-mtp-kiwi-v8-overlay.dts"
+#include "sun-display-overlay-common.dtsi"
+#include "amg-25600-display-sun-overlay.dtsi"
+/* #if defined(CONFIG_PXLW_IRIS) */
+#include "pxlw-amg/pxlw-iris7p-common.dtsi"
+/* #endif */
+
+/ {
+	model = "Qualcomm Technologies, Inc. Sun MTP,zhufeng";
+
+	oplus,project-id = <25600>;
+};
